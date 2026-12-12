@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Showcase — Pouya Salehi</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3Ctext x='20' y='45' font-family='sans-serif' font-weight='800' font-size='32' fill='%23FFFFFF'%3EP%3C/text%3E%3Ctext x='36' y='45' font-family='sans-serif' font-weight='800' font-size='32' fill='%23E1251B'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main>
+    <section class="proj-theater">
+      <div class="proj-theater-head">
+        <div>
+          <a href="projects.html" class="proj-back-link">← Back to All Projects</a>
+          <span class="kicker-red" id="proj-kicker"></span>
+          <h1 class="proj-theater-title" id="proj-title"></h1>
+          <p class="proj-theater-sub" id="proj-sub"></p>
+        </div>
+        <div id="proj-top-links" style="display:flex; flex-wrap:wrap; gap:0.65rem;"></div>
+      </div>
+
+      <div class="proj-stage-wrap" id="proj-stage-wrap"></div>
+
+      <div class="spec-strip">
+        <div class="spec-strip-inner" id="spec-strip-inner"></div>
+      </div>
+    </section>
+
+    <section class="proj-breakdown">
+      <div class="wrap">
+        <div class="proj-breakdown-grid" id="proj-breakdown-grid"></div>
+      </div>
+    </section>
+
+    <section class="proj-gallery-section">
+      <div class="wrap proj-gallery-head">
+        <div>
+          <span class="kicker-red">// VISUAL ARCHIVE</span>
+          <h2>Screenshots &amp; Stills</h2>
+        </div>
+        <span class="spec-label" id="gallery-count" style="margin:0;"></span>
+      </div>
+      <div class="proj-gallery-grid" id="proj-gallery-grid"></div>
+    </section>
+
+    <div id="next-project-host"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close">×</button>
+    <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous image">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lb-img" src="" alt="" />
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next image">›</button>
+  </div>
+
+  <script type="module" src="js/pages/project.js"></script>
+</body>
+</html>

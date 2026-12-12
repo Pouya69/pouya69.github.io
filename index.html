@@ -1,229 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pouya Salehi</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pouya Salehi — Gameplay &amp; Simulation Programmer · Unreal Engine (C++) · BGS Verified Creator</title>
+  <meta name="description" content="Pouya Salehi (PouYad) — Gameplay &amp; Simulation Programmer specializing in Unreal Engine (C++), Unity (C#), Creation Engine (C++23), Bethesda Verified Creations, custom physics/AI/EQS systems, and virtual production." />
+  <meta property="og:title" content="Pouya Salehi — Gameplay &amp; Simulation Programmer" />
+  <meta property="og:description" content="5+ Years Game Development · 25K+ Shipped Creation Plays · BGS Verified Creator · SIGGRAPH &amp; Signals 2025." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pouyasalehi.com/" />
+  <meta property="og:image" content="https://pouyasalehi.com/media/creations/outpost-raids/verified-creator-promo.jpg" />
+  <meta name="theme-color" content="#000000" />
 
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Courier+Prime&family=Eczar:wght@600&family=Euphoria+Script&family=Open+Sans:wght@300;400&family=Quicksand:wght@300&family=Sacramento&display=swap" rel="stylesheet">
-    <link rel="icon" href="res/favicon.ico">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000000'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3Ctext x='20' y='45' font-family='sans-serif' font-weight='800' font-size='32' fill='%23FFFFFF'%3EP%3C/text%3E%3Ctext x='36' y='45' font-family='sans-serif' font-weight='800' font-size='32' fill='%23E1251B'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-    <div class="welcome">
-        <div class="h header-text">Pouya Salehi</div>
-        <div class="p">Born to be a programmer</div>
-        <div class="nav-buttons">
-            <a href="#projects" class="navigation-button"><span>Projects</span></a>
-            <a href="#skills" class="navigation-button"><span>Skills</span></a>
-            <a href="#photography" class="navigation-button"><span>Photography</span></a>
-            <a href="#contact" class="navigation-button"><span>Contact</span></a>
-            <script>
+  <div id="site-nav"></div>
 
-                function isElementInViewport (el) {
-                      //special bonus for those using jQuery
-                      if (typeof jQuery === "function" && el instanceof jQuery) {
-                        el = el[0];
-                      }
-                      var rect = el.getBoundingClientRect();
-                      return (
-                        rect.top >= 0 &&
-                        rect.left >= 0 &&
-                        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) && /*or $(window).height() */
-                        rect.right <= (window.innerWidth || document.documentElement.clientWidth) /*or $(window).width() */
-                      );
-                    }
+  <main>
+    <!-- 100VH FULL-BLEED CINEMATIC AUTOPLAY VIDEO HERO -->
+    <section class="cinema-hero" aria-label="Hero Video Showcase">
+      <div class="cinema-hero-bg">
+        <img id="hero-poster" class="cinema-hero-poster" src="media/creations/outpost-raids/01.jpg" alt="Pouya Salehi Featured Reel" />
+        <div id="hero-video-wrap" class="cinema-hero-video-wrap" aria-hidden="true"></div>
+        <div class="cinema-hero-vignette" aria-hidden="true"></div>
+      </div>
 
-                    // click-to-scroll behavior
-                    $("a").click(function (e) {
-                      e.preventDefault();
-                      var section = this.href;
-                      var sectionClean = section.substring(section.indexOf("#"));
-                      $("html, body").animate({
-                        scrollTop: $(sectionClean).offset().top
-                      }, 1000, function () {
-                        window.location.hash = sectionClean;
-                      });
-                    });
+      <div class="cinema-hero-content">
+        <div class="hero-live-status" id="hero-status"></div>
+        <h1 class="cinema-title" id="hero-title">POUYA SALEHI</h1>
+        <p class="cinema-role" id="hero-role"></p>
+        <div class="cinema-metrics" id="hero-metrics"></div>
 
-                    // listen for the scroll event
-                    $(document).on("scroll", function() {
-                      //console.log("onscroll event fired...");
-                      // check if the anchor elements are visible
-                      $(".common").each(function (idx, el) {
-                        if ( isElementInViewport(el) ) {
-                          // update the URL hash
-                          if (window.history.pushState) {
-                            var urlHash = "#" + $(el).attr("id");
-                            window.history.pushState(null, null, urlHash);
-                          }
-                        }
-                      });
-                    });
-
-
-            </script>
+        <div class="cinema-actions">
+          <a href="projects.html" class="r-btn r-btn-red">Explore All Projects →</a>
+          <a href="play/" class="r-btn r-btn-solid">▶ Live 3D Game (UE 5.9)</a>
+          <a href="resume/Pouya_Salehi_Resume.pdf" class="r-btn r-btn-ghost" download="Pouya_Salehi_Resume.pdf">Resume PDF ↓</a>
         </div>
-    </div>
-    <hr>
-    <div class="clouds">
-        <img class="cloud c1" src="res/cloud.svg" alt="cloud">
-        <div></div>
-        <img class="cloud c2" src="res/cloud.svg" alt="cloud">
-    </div>
-    <div class="intro">
-        <img style="max-width: 200px; border-radius: 50%;" src="res/circle-cropped.jpg" alt="Me">
-        <div style="margin-top: 10px;font-family: 'Eczar', serif;">I love coffee and memes</div>
-        <img style="max-width: 50px;" src="res/coffee.svg" alt="Coffee">
-        <div style="font-family: 'Open Sans', sans-serif;">I usually spend my time coding or playing video games</div>
-    </div>
+      </div>
 
+      <div class="hero-reel-bar">
+        <div class="hero-reel-inner" id="hero-reel-tabs" role="tablist" aria-label="Switch background showcase reel"></div>
+      </div>
+    </section>
 
-
-    <div id="whoami" class="heading">
-        <img class="mobile-first-img" src="res/phoneChat.png" alt="Phone">
-        <div class="details">
-            <span>Mobile App Developer</span>
-            <div>I am a mobile app developer with more than 3 years of experience in building amazing mobile applications for both iOS and Android devices! I am very passionate about my works and what I do.</div>
+    <!-- SIGNATURE REMEDY EDGE-TO-EDGE TALL POSTER CAROUSEL -->
+    <section class="poster-showcase-section" aria-label="Featured Projects">
+      <div class="poster-showcase-bar">
+        <div>
+          <span class="kicker-red">FEATURED WORK</span>
         </div>
-        <img class="mobile-img" src="res/webDev.svg" alt="Website">
-        <div class="details d2">
-            <span>Web Developer</span>
-            <div>I also love developing and designing websites! I have more than 2 years experience in building complex back-ends. I also started designing websites recently. I hope I can keep myself up!</div>
+        <div class="poster-showcase-controls">
+          <div class="carousel-arrows">
+            <button type="button" class="carousel-arrow" id="carousel-prev" aria-label="Scroll projects left">‹</button>
+            <button type="button" class="carousel-arrow" id="carousel-next" aria-label="Scroll projects right">›</button>
+          </div>
+          <a href="projects.html" class="remedy-arrow-link">
+            All projects <span class="arrow-red">→</span>
+          </a>
         </div>
-        <img class="mobile-img2" src="res/webDev.svg" alt="Website">
-    </div>
+      </div>
 
+      <div class="remedy-strip" id="remedy-strip"></div>
+    </section>
 
+    <!-- BGS VERIFIED CREATOR + ENGINE SYSTEMS EDITORIAL SPOTLIGHT -->
+    <section class="editorial-split" aria-label="BGS Verified Creator Spotlight">
+      <a href="project.html?id=outpost-raids" class="editorial-split-visual" aria-label="View Outpost Raids Verified Creation">
+        <img src="media/creations/outpost-raids/verified-creator-promo.jpg" alt="Official BGS Verified Creator — PouYad Presents Outpost Raids" loading="lazy" />
+      </a>
+      <div class="editorial-split-copy">
+        <span class="kicker-red">OFFICIAL BGS VERIFIED CREATOR · ENGINE SYSTEMS</span>
+        <h2 class="editorial-h2">Shipped Across PC, Xbox &amp; PlayStation 5</h2>
+        <p class="editorial-p">
+          From multi-stage Starfield outpost raids featured in <strong>Star Wars Genesis</strong> (25K+ plays) and engine-level <strong>C++23 CommonLibF4</strong> plugins featured by <strong>SnailOXD</strong> to gamified Unreal Engine naval simulations at <strong>OSI Maritime Systems</strong>.
+        </p>
 
-    <div id="projects" class="heading accent">
-        <div class="header-text">Projects</div>
-        <ul>
-            <li>
-                <img src="res/Date.svg" alt="Date">
-                <span class="project">
-                    <div>Dating App</div>
-                    <span>A secret project idea like Tinder The app is already developed for Android devices. Currently working on the app for iOS devices.</span>
-                </span>
-            </li>
-            <li>
-                <img src="res/increase.svg" alt="Graph">
-                <span class="project">
-                    <div>Data Analysis Project</div>
-                    <span>A Telegram bot that uses Pandas library to process complex data and give daily report from the current data.</span>
-                </span>
-            </li>
-            <li>
-                <img src="res/instagram bot.png" alt="Instagram Bot">
-                <span class="project">
-                    <div>Instagram Bot</div>
-                    <span>Instagram Bot using Python and Selenium. The bot will sign up, follow you, comment and like your posts!</span>
-                </span>
-            </li>
-            <li>
-                <img src="res/postman.svg" alt="Postman">
-                <span class="project">
-                    <div>Postman API</div>
-                    <span>A simple API client for GET, POST, PUT and DELETE requests using Python.</span>
-                </span>
-            </li>
-        </ul>
-    </div>
-
-
-
-    <div id="skills" class="heading dark">
-        <div class="header-text">Skills</div>
-        <div class="half-circle"></div>
-        <ul>
-            <li>
-                <span>Mobile App Development</span>
-                <div class="rectangle r1"></div>
-            </li>
-            <li>
-                <span>Data Automation</span>
-                <div class="rectangle r2"></div>
-            </li>
-            <li>
-                <span>Web Development</span>
-                <div class="rectangle r3"></div>
-            </li>
-            <li>
-                <span>Desktop App Development</span>
-                <div class="rectangle r4"></div>
-            </li>
-        </ul>
-
-
-    </div>
-
-
-
-    <div id="photography" class="heading accent">
-        <div class="header-text">Photography</div>
-        <div class="pp">Here you can find some of my cool photos!</div>
-
-        <main class="gallery">
-            <ul class="gallery__list">
-              <li>
-                <figure>
-                  <img src="res/photography/vertical2.jpg" alt="A first look at dunes">
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <img src="res/photography/normal1.jpg" alt="K2-138 6 Planets Artwork (Artist's Illustration) ">
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <img src="res/photography/vertical1.jpg" alt="Small Prominences">
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <img src="res/photography/horizental1.jpg" alt="Ezinu Crater">
-                </figure>
-              </li>
-              <li>
-                <figure>
-                  <img src="res/photography/horizental2.jpg" alt="Jupiter">
-                </figure>
-              </li>
-
-            </ul>
-          </main>
-    </div>
-
-
-
-    <div id="contact" class="heading dark">
-        <div style="top: 10%" class="half-circle"></div>
-        <div class="copyright dark">COPYRIGHT © POUYA SALEHI</div>
-        <div class="header-text">Contact Me</div>
-        <div class="outer-contact">
-            <div class="hexagon-contact">
-                <div class="find-me">Find Me</div>
-                <div class="info">
-                    <img src="res/email.svg" alt="Mail">
-                    <a style="text-decoration: none;" href="mailto:pouya.ps.salehi@gmail.com"><span><b>pouya.ps.salehi@gmail.com</b></span></a>
-                </div>
-                <div class="info">
-                    <img src="res/phone.svg" alt="Phone">
-                    <span><b>+1 778 512 7227</b></span>
-                </div>
-                <div class="imgs-links">
-                    <a href="https://www.instagram.com/pouyad_ai/" target="_blank"><img src="res/instagram.svg" alt="Instagram"></a>
-                    <a href="https://www.linkedin.com/in/pouya-salehi-9437821a8/" target="_blank"><img src="res/linkedin.svg" alt="LinkedIn"></a>
-                </div>
-            </div>
+        <div class="editorial-pillars">
+          <div class="editorial-pillar">
+            <strong>25K+</strong>
+            <span>Shipped Creation Plays</span>
+          </div>
+          <div class="editorial-pillar">
+            <strong>C++23 / UE5</strong>
+            <span>Gameplay, Sim &amp; Engine Hooks</span>
+          </div>
+          <div class="editorial-pillar">
+            <strong>SIGGRAPH 2025</strong>
+            <span>Own Live Mocap &amp; VFX Booth</span>
+          </div>
+          <div class="editorial-pillar">
+            <strong>SIGNALS 2025</strong>
+            <span>Main Exhibition &amp; Beta Lounge</span>
+          </div>
         </div>
 
-    </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.5rem;">
+          <a href="projects.html?section=bethesda-creations" class="r-btn r-btn-red">Bethesda Verified Creations →</a>
+          <a href="skills.html" class="r-btn r-btn-ghost">Skills &amp; Career Log</a>
+        </div>
+      </div>
+    </section>
 
+    <!-- CLEAN 3-PAGE STUDIO DIRECTORY -->
+    <section class="home-directory" aria-label="Explore Pages">
+      <a href="projects.html" class="dir-tile">
+        <div>
+          <span class="kicker-red">01 // ARCHIVE</span>
+          <h3>All Projects</h3>
+          <p>3D Games &amp; Game Jams, Bethesda Verified Creations, Virtual Production, 2D Prototypes, and Engine-Level C++23 Modding.</p>
+        </div>
+        <span class="remedy-arrow-link">Open Projects <span class="arrow-red">→</span></span>
+      </a>
 
+      <a href="skills.html" class="dir-tile">
+        <div>
+          <span class="kicker-red">02 // EXPERIENCE &amp; STACK</span>
+          <h3>Skills &amp; Career</h3>
+          <p>OSI Maritime Systems Simulation Developer, SFU, Studio SIAT, SIGGRAPH PCCA, technical matrix, and downloadable PDF Resume.</p>
+        </div>
+        <span class="remedy-arrow-link">Open Skills <span class="arrow-red">→</span></span>
+      </a>
+
+      <a href="about.html" class="dir-tile">
+        <div>
+          <span class="kicker-red">03 // PROFILE &amp; COMMS</span>
+          <h3>About Me</h3>
+          <p>Studio inspirations (Remedy &amp; Valve), technical-to-creative bridge, Simba the QA cat, direct email, and all socials.</p>
+        </div>
+        <span class="remedy-arrow-link">Open About Me <span class="arrow-red">→</span></span>
+      </a>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/home.js"></script>
 </body>
 </html>
