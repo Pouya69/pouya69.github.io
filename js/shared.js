@@ -72,14 +72,13 @@ export function mountStudioShell(activePage = 'home', solidByDefault = true, bas
   const navHost = $('#site-nav');
   const isLive = activePage === 'play';
   const bp = basePath;
-  const stdHomeHref = `${bp}index.html?view=standard`;
-  const playHref = `${bp}play/`;
+  const stdHomeHref = `${bp}index.html`;
 
   if (navHost) {
     navHost.innerHTML = `
       <header class="studio-nav ${solidByDefault ? 'is-solid' : ''}" id="studio-nav">
         <div class="studio-nav-inner">
-          <a href="${stdHomeHref}" class="studio-brand" data-prefer-standard aria-label="Pouya Salehi Home">
+          <a href="${stdHomeHref}" class="studio-brand" aria-label="Pouya Salehi Home">
             <svg class="studio-monogram" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="1" y="1" width="42" height="42" fill="#000000" stroke="#FFFFFF" stroke-width="2"/>
               <path d="M9 34V10H19.5C23.5 10 25.8 12.1 25.8 15.8C25.8 19.5 23.5 21.6 19.5 21.6H14.2V34H9ZM14.2 17.4H18.9C20.2 17.4 20.9 16.8 20.9 15.7C20.9 14.6 20.2 14 18.9 14H14.2V17.4Z" fill="#FFFFFF"/>
@@ -93,20 +92,17 @@ export function mountStudioShell(activePage = 'home', solidByDefault = true, bas
 
           <div class="studio-nav-right">
             <nav class="studio-links" aria-label="Main Navigation">
-              <a href="${stdHomeHref}" data-prefer-standard class="studio-link ${activePage === 'home' ? 'is-active' : ''}">Home</a>
-              <a href="${bp}projects.html" data-prefer-standard class="studio-link ${activePage === 'projects' ? 'is-active' : ''}">Projects</a>
-              <a href="${bp}skills.html" data-prefer-standard class="studio-link ${activePage === 'skills' ? 'is-active' : ''}">Skills</a>
-              <a href="${bp}about.html" data-prefer-standard class="studio-link ${activePage === 'about' ? 'is-active' : ''}">About Me</a>
+              <a href="${stdHomeHref}" class="studio-link ${activePage === 'home' ? 'is-active' : ''}">Home</a>
+              <a href="${bp}projects.html" class="studio-link ${activePage === 'projects' ? 'is-active' : ''}">Projects</a>
+              <a href="${bp}skills.html" class="studio-link ${activePage === 'skills' ? 'is-active' : ''}">Skills</a>
+              <a href="${bp}about.html" class="studio-link ${activePage === 'about' ? 'is-active' : ''}">About Me</a>
               <a href="${bp}${esc(profile.resume.pdfPath)}" class="studio-link" target="_blank" rel="noopener noreferrer">Resume PDF</a>
             </nav>
 
-            <div class="mode-toggle" role="group" aria-label="Switch between Standard Website and Live 3D Game">
-              <a href="${stdHomeHref}" data-prefer-standard class="mode-tab ${!isLive ? 'is-active' : ''}">STANDARD</a>
-              <a href="${playHref}" data-prefer-game class="mode-tab mode-tab-live ${isLive ? 'is-active' : ''}">
-                <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 2.5l10 5.5-10 5.5V2.5z" fill="currentColor"/></svg>
-                LIVE 3D GAME
-              </a>
-            </div>
+            <span class="live-soon-badge" title="Interactive Unreal Engine 5.9 3D Portfolio — Coming Soon">
+              <span class="live-soon-dot" aria-hidden="true"></span>
+              LIVE 3D GAME <span class="live-soon-tag">COMING SOON</span>
+            </span>
 
             <button type="button" class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
               <span></span><span></span><span></span>
@@ -116,25 +112,17 @@ export function mountStudioShell(activePage = 'home', solidByDefault = true, bas
       </header>
 
       <div class="mobile-drawer" id="mobile-drawer" hidden>
-        <a href="${stdHomeHref}" data-prefer-standard class="${activePage === 'home' ? 'is-active' : ''}">Home</a>
-        <a href="${bp}projects.html" data-prefer-standard class="${activePage === 'projects' ? 'is-active' : ''}">Projects</a>
-        <a href="${bp}skills.html" data-prefer-standard class="${activePage === 'skills' ? 'is-active' : ''}">Skills &amp; Experience</a>
-        <a href="${bp}about.html" data-prefer-standard class="${activePage === 'about' ? 'is-active' : ''}">About Me &amp; Contact</a>
-        <a href="${playHref}" data-prefer-game class="${activePage === 'play' ? 'is-active' : ''}">▶ Live 3D Game (UE 5.9)</a>
+        <a href="${stdHomeHref}" class="${activePage === 'home' ? 'is-active' : ''}">Home</a>
+        <a href="${bp}projects.html" class="${activePage === 'projects' ? 'is-active' : ''}">Projects</a>
+        <a href="${bp}skills.html" class="${activePage === 'skills' ? 'is-active' : ''}">Skills &amp; Experience</a>
+        <a href="${bp}about.html" class="${activePage === 'about' ? 'is-active' : ''}">About Me &amp; Contact</a>
         <a href="${bp}${esc(profile.resume.pdfPath)}" download="${esc(profile.resume.fileName)}">Download Resume PDF</a>
+        <span class="live-soon-badge" style="align-self:flex-start; margin-top:0.5rem;">
+          <span class="live-soon-dot" aria-hidden="true"></span>
+          LIVE 3D GAME <span class="live-soon-tag">COMING SOON</span>
+        </span>
       </div>
     `;
-
-    navHost.querySelectorAll('[data-prefer-standard]').forEach((a) => {
-      a.addEventListener('click', () => {
-        try { sessionStorage.setItem('preferredMode', 'standard'); } catch {}
-      });
-    });
-    navHost.querySelectorAll('[data-prefer-game]').forEach((a) => {
-      a.addEventListener('click', () => {
-        try { sessionStorage.setItem('preferredMode', 'game'); } catch {}
-      });
-    });
 
     const navEl = $('#studio-nav');
     if (!solidByDefault && navEl) {

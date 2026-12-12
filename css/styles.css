@@ -240,6 +240,39 @@ button {
   color: var(--white);
 }
 
+/* Clean Coming Soon Badge in Navbar (while Live 3D Game is on hold) */
+.live-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.8rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.live-soon-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+  display: inline-block;
+}
+
+.live-soon-tag {
+  padding: 0.14rem 0.42rem;
+  background: var(--red-dim);
+  border: 1px solid rgba(225, 37, 27, 0.55);
+  color: var(--white);
+  font-size: 0.62rem;
+}
+
 .nav-burger {
   display: none;
   width: 40px;
@@ -2123,7 +2156,8 @@ button {
 }
 
 @media (max-width: 860px) {
-  .studio-links {
+  .studio-links,
+  .studio-nav .live-soon-badge {
     display: none;
   }
 
